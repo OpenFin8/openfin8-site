@@ -36,11 +36,11 @@ implementation, and the FDX provider router.
 | subdomain | `openfin8-us` |
 | telemetry slug | `open-us` |
 | Shield gates | `openfin8:us:...` |
+
 The two-ledger model, the grant-ledger seeding from
 `sentin8:auth:grant:created`, the DCR-at-consent-start recipient
-flow, the middleware chokepoint, and the failure modes are all
-**unchanged** from `openfin8-ca/DESIGN.md` §1-§8 - those sections
-remain normative for this service.
+flow, the middleware chokepoint, and the failure modes are
+**normative** for this service (§3/§8 below).
 
 **Version configurability and the mount contract**:
 
@@ -53,7 +53,7 @@ remain normative for this service.
 2. **Spec publication policy** - `SpecPublicationPolicy::CustomerSupplied`:
    the FDX API spec is licensed (FDX API License Agreement,
    distributed exclusively by FDX) and may never be committed.
-   `docs/openapi.json` is regenerated to carry **only** OpenFin8-owned
+   `docs/openapi.json` is regenerated to carry **only** bank8-owned
    routes (`/v1/recipient/*`, `/v1/auth/consent/*`, `/v1/admin/*`,
    `/v1/health`, policy surfaces). The drift-guard test flips to
    assert NO `/fdx/` paths appear in the published spec; a committed
@@ -72,7 +72,7 @@ remain normative for this service.
 
 ```mermaid
 graph TD
-    subgraph core["openfin8-us (binary)"]
+    subgraph bank8["openfin8-us (binary)"]
         PROF["UsProfile<br/>(FDX 6.x descriptor)"]
         CER["Fdx Ceremony impl<br/>(DCR + PAR + PKCE + DPoP)"]
         WIRE["FDX provider router<br/>/fdx/v6/*"]
@@ -142,17 +142,17 @@ knows the string "fdx".
 DCR (RFC 7591) direct at the provider's AS with DPoP sender
 constrained tokens, PAR (RFC 9126) + PKCE (RFC 7636), token
 exchange with DPoP proof - the existing `tokens.rs` /
-recipient-start flow. The implementation moves to the
+recipient-start flow. The implementation is the
 `ConsentCeremony` impl over core's `CeremonyCtx` (auth client,
-secrets resolution, pool); behavior is byte-identical to
-`openfin8-ca/DESIGN.md` §4 consent flow. No JWS request signing (that
+secrets resolution, pool); the consent flow follows §3 below. No JWS
+request signing (that
 is UK/BR territory), no mTLS client cert beyond the platform's
 standard workload TLS.
 
 ## 4. API Surface (unchanged families, versioned mounts)
 
-The provider surface keeps every family from
-`openfin8-ca/DESIGN.md` §4 - accounts (+ statements 302→Storage,
+The provider surface covers every family -
+accounts (+ statements 302→Storage,
 payment-networks + revocation), customers, consents (introspection,
 revocation, lifecycle), money movement (transfers, payments, payees,
 recurring), PIP, notification subscriptions + feed, discovery
@@ -167,9 +167,9 @@ profile config), defaulting to the configured one.
 
 ## 5. Data Model
 
-Schema `openfin8_us`: the 15 core tables live in
+Schema `openfin8_us` (renamed from `fdx`): the 15 core tables move to
 `openfin8-core` SQL parameterized by schema; the fdx
-the schema carries the column generalizations
+→ openfin8_us migration is a schema rename + the column generalizations
 (`fdx_version` → `standard_version`). No US-specific tables are
 added. The `consents.intent_payload` column stays NULL for FDX
 consents (FDX has no intent document between creation and grant).
@@ -178,9 +178,8 @@ consents (FDX has no intent document between creation and grant).
 
 - `service-registration.json` (openfin8 vertical): service_type
   `openfin8:us`, subdomain `openfin8-us`; policy sets/gates under
-  `openfin8:us:*`; the consent
-  provider/flow entries (OAuth profile flags at Auth) unchanged in
-  shape.
+  `openfin8:us:*`; the consent provider/flow entries (OAuth profile
+  flags at Auth) unchanged in shape.
 - `catalog.json`: binary `openfin8-us`, database env var
   `OPENFIN8_US_DATABASE_URL`.
 - Env: `OPENFIN8_US_PORT`, `OPENFIN8_US_DATABASE_URL`,
@@ -191,7 +190,7 @@ consents (FDX has no intent document between creation and grant).
 
 ## 7. Spec Publication
 
-- Published `docs/openapi.json`: OpenFin8-owned routes only
+- Published `docs/openapi.json`: bank8-owned routes only
   (utoipa-derived; the `/fdx/*` annotations move out of the
   published aggregate - they remain on the handlers, aggregated into
   a separate non-published spec struct).
@@ -200,17 +199,17 @@ consents (FDX has no intent document between creation and grant).
   under the FDX API License and drop it under gitignored
   `specs/fdx/{version}/`.
 - Drift guard: `tests/openapi_publication.rs` asserts (a) the
-  operation floor for OpenFin8-owned routes, (b) zero `/fdx/` paths,
+  operation floor for bank8-owned routes, (b) zero `/fdx/` paths,
   (c) no FDX-derived schema names leak into components.
 
 ## 8. Failure Modes / Invariants / Testing
 
-Carried from `openfin8-ca/DESIGN.md` §5-§9 unchanged (consent
-middleware chokepoint, terminal revocation, secret references,
-same-transaction discipline, no cross-tenant SQL). New: the profile
+Consent middleware chokepoint, terminal revocation, secret
+references, same-transaction discipline, no cross-tenant SQL. New: the
+profile
 isolation invariant - the US binary mounts no UK/CA
-routes by construction. Testing: the recipient journey runs per
-jurisdiction; unit tests for the route
+routes by construction. Testing: the recipient
+journey retargets to the renamed service; unit tests for the route
 contract derive from `FDX_ROUTES` data instead of inline arrays.
 
 ## 9. Open Questions
@@ -224,7 +223,7 @@ contract derive from `FDX_ROUTES` data instead of inline arrays.
 - **Certification metrics naming** - the FDX certification-metrics
   endpoint's wire shape stays FDX-defined; confirm the counters'
   audit-action prefixes (`data_call*`) survive the event-family
-  swap without a metric discontinuity.
+  rename without a metric discontinuity.
 
 ---
 

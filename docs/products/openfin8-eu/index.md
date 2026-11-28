@@ -1,3 +1,11 @@
+---
+sidebar_position: 1
+title: "OpenFin8:EU - Product guide"
+sidebar_label: "Product guide"
+mdx:
+  format: md
+custom_edit_url: https://github.com/OpenFin8/openfin8-eu/edit/main/PRODUCT.md
+---
 # OpenFin8:EU - European Open Finance
 
 European open finance (Berlin Group openFinance V2): AIS/PIS/PIIS
@@ -27,8 +35,3 @@ machine `received`/`valid`/`rejected`/`expired` over the kernel's
 approach before the PSU ceremony begins). SCA success is never
 conflated with the consent grant: two separate state machines.
 
-- [Architecture (DDD)](design)
-- [Security](security)
-- [Overview (repo README)](/docs/reference/openfin8-eu/)
-- The API reference renders in the docs sidebar's **API** section
-(`openfin8-eu`).

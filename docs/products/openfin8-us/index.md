@@ -1,3 +1,11 @@
+---
+sidebar_position: 1
+title: "OpenFin8:US - Product guide"
+sidebar_label: "Product guide"
+mdx:
+  format: md
+custom_edit_url: https://github.com/OpenFin8/openfin8-us/edit/main/PRODUCT.md
+---
 # OpenFin8:US - US Open Banking
 
 US open banking (FDX v6.x): consent-managed account data sharing
@@ -13,7 +21,3 @@ the identical provider/recipient surface with US identity
 independent version cadence: a bank operating both markets enables
 and upgrades each independently per environment.
 
-- [Architecture (DDD)](design)
-- [Security](security)
-- [Overview (repo README)](/docs/reference/openfin8-us/)
-- The API reference renders in the docs sidebar's **API** section (`openfin8-us`).

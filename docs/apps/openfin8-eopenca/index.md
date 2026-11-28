@@ -1,3 +1,11 @@
+---
+sidebar_position: 1
+title: "eOpenCA - Product guide"
+sidebar_label: "Product guide"
+mdx:
+  format: md
+custom_edit_url: https://github.com/OpenFin8/openfin8-eopenca/edit/main/PRODUCT.md
+---
 # eOpenCA - Open Finance Data Recipient App
 
 eOpenCA (the former eFintech of bank8) is the recipient app of the
@@ -48,3 +56,4 @@ reconciled through the `openfin8:ca:*` event family.
 - [Business rules (BRD)](business)
 - [Security](security)
 - [The repository](https://github.com/OpenFin8/openfin8-eopenca)
+

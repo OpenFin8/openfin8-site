@@ -1,3 +1,11 @@
+---
+sidebar_position: 1
+title: "OpenFin8:CA - Product guide"
+sidebar_label: "Product guide"
+mdx:
+  format: md
+custom_edit_url: https://github.com/OpenFin8/openfin8-ca/edit/main/PRODUCT.md
+---
 # OpenFin8:CA - Canadian Open Banking
 
 Canadian open banking (FDX v6.x, consumer-driven banking): consent-managed
@@ -22,7 +30,3 @@ consumer-driven-banking framework (directory participation, bilingual
 consent screens, Canadian payment-rail identifiers) as those
 requirements finalize.
 
-- [Architecture (DDD)](design)
-- [Security](security)
-- [Overview (repo README)](/docs/reference/openfin8-ca/)
-- The API reference renders in the docs sidebar's **API** section (`openfin8-ca`).

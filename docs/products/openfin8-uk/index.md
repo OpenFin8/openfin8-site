@@ -1,3 +1,11 @@
+---
+sidebar_position: 1
+title: "OpenFin8:UK - Product guide"
+sidebar_label: "Product guide"
+mdx:
+  format: md
+custom_edit_url: https://github.com/OpenFin8/openfin8-uk/edit/main/PRODUCT.md
+---
 # OpenFin8:UK - UK Open Banking
 
 UK open banking: the Open Banking Limited (OBL) Read/Write API ASPSP
@@ -38,6 +46,4 @@ UK specifications are MIT Open Licensed - unlike the FDX adapters,
 this one publishes the OB resource paths with the OBL notice
 preserved (17 served operations).
 
-- [Architecture (DDD)](design)
-- [Security](security)
-- [Overview (repo README)](/docs/reference/openfin8-uk/)
+
