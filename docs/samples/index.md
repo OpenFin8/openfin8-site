@@ -13,7 +13,7 @@ suite - it runs against a live fleet.
 
 ## The hosted consent screen
 
-The consent RFW screens (`/v1/auth/consent/*`) render in the
+The consent SDUI screens (`/v1/auth/consent/*`) render in the
 platform's consent host: the customer sees the scopes, selects
 accounts, and approves or denies. The screen definitions are
 jurisdiction-aware through the [`Profile`](https://github.com/OpenFin8/openfin8-core/blob/main/src/profile.rs)
