@@ -77,6 +77,17 @@
       "scopes": [
         "openfin8:eu:consents:read"
       ]
+    },
+    {
+      "slug": "openfin8-au",
+      "kind": "service",
+      "name": "OpenFin8:AU",
+      "repo": "openfin8-au",
+      "org": "OpenFin8",
+      "summary": "Australian open finance (the Consumer Data Right, CDR standards v1.36): the banking-sector data-holder adapter - the standard's accounts, balances, transactions, direct debits, payees, scheduled payments and products surface, the CDR Register-mediated ceremony (PAR + PKCE + mTLS, Levels of Assurance, pairwise pseudonymous identifiers), the 90-day reauthorisation rule, and the mandated consumer consent dashboard. Product data is public; every CDR route carries x-v/x-min-v version negotiation.",
+      "scopes": [
+        "openfin8:au:banking:read"
+      ]
     }
   ],
   "sdks": [

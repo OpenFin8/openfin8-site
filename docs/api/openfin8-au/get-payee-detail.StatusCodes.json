@@ -1,0 +1,1 @@
+{"responses":{"200":{"description":"The enveloped payee detail"},"403":{"description":"The consent chokepoint verdict"},"404":{"description":"Unknown payee id"}}}

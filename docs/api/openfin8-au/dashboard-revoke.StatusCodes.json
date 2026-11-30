@@ -1,0 +1,1 @@
+{"responses":{"200":{"description":"The arrangement revoked"},"403":{"description":"The arrangement does not belong to this consumer"},"404":{"description":"Unknown arrangement id"}}}

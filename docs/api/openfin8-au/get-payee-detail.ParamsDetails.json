@@ -1,0 +1,1 @@
+{"parameters":[{"name":"payeeId","in":"path","description":"The payee id","required":true,"schema":{"type":"string"}},{"name":"arrangementId","in":"query","description":"The CDR consent id","required":true,"schema":{"type":"string","format":"uuid"}}]}

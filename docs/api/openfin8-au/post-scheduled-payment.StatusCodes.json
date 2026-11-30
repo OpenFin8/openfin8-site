@@ -1,0 +1,1 @@
+{"responses":{"201":{"description":"The scheduled payment was created"},"403":{"description":"The consent chokepoint verdict"}}}

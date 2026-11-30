@@ -28,8 +28,9 @@ graph TD
         US["openfin8-us<br/>FDX v6.x · US"]
         UK["openfin8-uk<br/>OBL R/W API · UK"]
         EU["openfin8-eu<br/>openFinance V2 · EU"]
+        AU["openfin8-au<br/>CDR v1.36 · Australia"]
     end
-    LEDGER & REG & CSDF & NOTIFY & PROF --- CA & US & UK & EU
+    LEDGER & REG & CSDF & NOTIFY & PROF --- CA & US & UK & EU & AU
     BANK["Bank8<br/>(the first customer)"] -->|"enables openfin8:ca<br/>(sys.services)"| CA
     RECIP["Recipient institutions<br/>(standalone)"] --> US
 ```
@@ -39,7 +40,7 @@ graph TD
 | Path | What it covers |
 |---|---|
 | [Products](/docs/products/openfin8-ca/) | Each jurisdiction adapter - the served surface, the ceremony, the wire |
-| API reference (sidebar "API") | The interactive, generated reference for every OpenFin8-owned route - `openfin8-ca`, `openfin8-us`, `openfin8-uk`, `openfin8-eu`. KSA has no public reference: its repository is private |
+| API reference (sidebar "API") | The interactive, generated reference for every OpenFin8-owned route - `openfin8-ca`, `openfin8-us`, `openfin8-uk`, `openfin8-eu`, `openfin8-au`. KSA has no public reference: its repository is private |
 | [SDK (the kernel)](/docs/sdk/) | openfin8-core - the library every adapter embeds |
 | [Security](/docs/security/) | The consent boundary, minimization, the OBVERT boundary, spec licensing |
 | [Developers](/docs/developers/) | Integrating as a recipient or a provider |
@@ -54,7 +55,7 @@ graph TD
 | United States | FDX v6.x | serving |
 | United Kingdom | OBL Read/Write API | serving |
 | European Union | Berlin Group openFinance | serving |
-| Australia | CDR v1.36 | designed |
+| Australia | CDR v1.36 | serving |
 | Brazil | Open Finance Brasil | designed |
 | Saudi Arabia | SAMA Open Banking Framework | designed (private) |
 

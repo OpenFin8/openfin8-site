@@ -1,0 +1,1 @@
+{"parameters":[{"name":"arrangementId","in":"query","description":"The CDR consent id","required":true,"schema":{"type":"string","format":"uuid"}}]}

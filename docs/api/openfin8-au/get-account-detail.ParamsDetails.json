@@ -1,0 +1,1 @@
+{"parameters":[{"name":"accountId","in":"path","description":"The account id","required":true,"schema":{"type":"string"}},{"name":"arrangementId","in":"query","description":"The CDR arrangement id","required":true,"schema":{"type":"string","format":"uuid"}}]}

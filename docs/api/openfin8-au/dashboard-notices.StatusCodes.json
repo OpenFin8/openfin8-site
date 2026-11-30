@@ -1,0 +1,1 @@
+{"responses":{"200":{"description":"The consumer's notices"},"401":{"description":"Not authenticated"}}}

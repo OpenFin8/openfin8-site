@@ -31,11 +31,11 @@ const startHere = site.startHere || [
 const mapPlanes = [
   {
     title: 'Serving',
-    items: ['OpenFin8:CA', 'OpenFin8:US', 'OpenFin8:UK', 'OpenFin8:EU'],
+    items: ['OpenFin8:CA', 'OpenFin8:US', 'OpenFin8:UK', 'OpenFin8:EU', 'OpenFin8:AU'],
   },
   {
     title: 'In design',
-    items: ['OpenFin8:BR', 'OpenFin8:AU', 'OpenFin8:KSA'],
+    items: ['OpenFin8:BR', 'OpenFin8:KSA'],
   },
   {
     title: 'Kernel',

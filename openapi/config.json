@@ -30,5 +30,13 @@
       "groupPathsBy": "tag",
       "categoryLinkSource": "info"
     }
+  },
+  "openfin8-au": {
+    "specPath": "openapi/openfin8-au-spec.json",
+    "outputDir": "docs/api/openfin8-au",
+    "sidebarOptions": {
+      "groupPathsBy": "tag",
+      "categoryLinkSource": "info"
+    }
   }
 }
