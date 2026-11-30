@@ -39,7 +39,7 @@ graph TD
 | Path | What it covers |
 |---|---|
 | [Products](/docs/products/openfin8-ca/) | Each jurisdiction adapter - the served surface, the ceremony, the wire |
-| API reference (sidebar "API") | The interactive, generated reference for every OpenFin8-owned route - `openfin8-ca`, `openfin8-us`, `openfin8-uk`, `openfin8-eu` |
+| API reference (sidebar "API") | The interactive, generated reference for every OpenFin8-owned route - `openfin8-ca`, `openfin8-us`, `openfin8-uk`, `openfin8-eu`. KSA has no public reference: its repository is private |
 | [SDK (the kernel)](/docs/sdk/) | openfin8-core - the library every adapter embeds |
 | [Security](/docs/security/) | The consent boundary, minimization, the OBVERT boundary, spec licensing |
 | [Developers](/docs/developers/) | Integrating as a recipient or a provider |
@@ -53,9 +53,19 @@ graph TD
 | Canada | FDX v6.x | serving |
 | United States | FDX v6.x | serving |
 | United Kingdom | OBL Read/Write API | serving |
-| Brazil | Open Finance Brasil | designed |
 | European Union | Berlin Group openFinance | serving |
-| Australia | CDR | designed |
+| Australia | CDR v1.36 | designed |
+| Brazil | Open Finance Brasil | designed |
+| Saudi Arabia | SAMA Open Banking Framework | designed (private) |
 
 A bank activates a market by enabling one service in an environment -
 not by porting software.
+
+> **Saudi Arabia (KSA) carries a distribution constraint, not just a
+> design one.** The SAMA Open Banking Framework is access-controlled
+> rather than openly licensed, and the Letter of Guarantee family rides
+> licensed SWIFT MT798 payloads. The `openfin8-ksa` adapter therefore
+> lives in a **private repository**, keeps its SAMA OpenAPI files out of
+> every published artefact, and publishes only OpenFin8-owned `/v1/*`
+> paths. It has **no product page or API reference on this site**, and is
+> not yet certified against SAMA's Open Banking Lab.

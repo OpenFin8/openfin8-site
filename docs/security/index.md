@@ -50,4 +50,13 @@ never publish it - each adapter's published spec carries
 OpenFin8-owned routes only, enforced by a CI drift guard, and
 customers supply their licensed copy under gitignored `specs/`. The
 OBL (UK) specifications are MIT Open Licensed and may be vendored
-with the notice.
+with the notice; the CDR standards are MIT Open Licensed too.
+
+**Saudi Arabia (KSA) is stricter than any of these.** The SAMA Open
+Banking Framework is access-controlled rather than openly licensed, and
+the Letter of Guarantee family rides licensed SWIFT MT798 payloads - no
+licence text grants redistribution. The `openfin8-ksa` adapter is
+therefore a **private repository**: its SAMA OpenAPI files are never
+vendored into a published artefact, its published self-description
+carries OpenFin8-owned `/v1/*` paths only, and it has no product page or
+API reference on this site.

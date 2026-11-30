@@ -35,7 +35,7 @@ const mapPlanes = [
   },
   {
     title: 'In design',
-    items: ['OpenFin8:BR', 'OpenFin8:AU'],
+    items: ['OpenFin8:BR', 'OpenFin8:AU', 'OpenFin8:KSA'],
   },
   {
     title: 'Kernel',
