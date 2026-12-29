@@ -136,5 +136,13 @@
       "org": "OpenFin8",
       "summary": "The recipient app (the former eFintech): provider discovery, consent journeys, consented account + transaction data - the fintech side of the two-ledger model."
     }
-  ]
+  ],
+  "ogCard": {
+    "motif": "consent",
+    "descriptor": [
+      "Consent-first open banking: FDX, OBL and",
+      "Berlin Group on one kernel."
+    ],
+    "footer": "Open banking  ·  Consent  ·  Data minimisation"
+  }
 }
